@@ -1,4 +1,4 @@
 - insert:
     - id: workbuddy-cloud
-      name: '@local/ds-harness-workbuddy'
+      name: 'ds-harness-workbuddy'
       config: {}

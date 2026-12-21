@@ -17,12 +17,20 @@ Drive a WorkBuddy cloud sandbox (E2B envd + ACP) from DeepSeek Harness with a se
 
 ## Install
 
+From GitHub:
+
+```sh
+dsh plugin --profile web add https://github.com/silverwolf-lv9999/ds-harness-workbuddy
+# or: dsh plugin --profile web add github:silverwolf-lv9999/ds-harness-workbuddy
+```
+
 From a local checkout:
 
 ```sh
 dsh plugin --profile web add ./ds-harness-workbuddy
 ```
 
+In the DSH Web UI, **Plugins → Add plugin** also accepts the GitHub repository URL.
 Then restart DSH, or wait for profile hot reload if your harness has it enabled.
 
 ## Quick start
