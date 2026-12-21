@@ -6,6 +6,10 @@
   "author": "silverwolf-lv9999",
   "type": "module",
   "description": "Drive a WorkBuddy cloud sandbox (E2B envd + ACP) from DeepSeek Harness.",
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.2-rc.1 <1.0.0-0"
+  },
   "homepage": "https://github.com/silverwolf-lv9999/dsh-workbuddy-sandbox#readme",
   "repository": {
     "type": "git",
@@ -41,6 +45,9 @@
     "docs",
     "icon.svg",
     "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md",
+    "SECURITY.md",
     "README.md"
   ],
   "dsh": {
