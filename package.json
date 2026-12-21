@@ -1,0 +1,51 @@
+{
+  "name": "ds-harness-workbuddy",
+  "version": "0.2.0",
+  "private": false,
+  "license": "GPL-3.0-only",
+  "author": "silverwolf-lv9999",
+  "type": "module",
+  "description": "Drive a WorkBuddy cloud sandbox (E2B envd + ACP) from DeepSeek Harness.",
+  "homepage": "https://github.com/silverwolf-lv9999/ds-harness-workbuddy#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/silverwolf-lv9999/ds-harness-workbuddy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/silverwolf-lv9999/ds-harness-workbuddy/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "workbuddy",
+    "sandbox",
+    "e2b",
+    "acp"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./lib/net.js": "./lib/net.js",
+    "./lib/console.js": "./lib/console.js",
+    "./lib/sandbox.js": "./lib/sandbox.js",
+    "./lib/acp.js": "./lib/acp.js",
+    "./lib/targets.js": "./lib/targets.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib/*.js",
+    "lib/*.sh",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "LICENSE",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

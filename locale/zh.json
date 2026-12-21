@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "WorkBuddy 云端沙箱",
+    "description": "把 WorkBuddy 官方云端沙箱（E2B envd + ACP）接进 DSH：wb_exec 跑命令、wb_read / wb_write / wb_edit 改文件、wb_ls 看目录、wb_sync 本地与云端互传、wb_chat 交给云端 agent，另有 /workbuddy 命令。一次性用 wb_auth 贴上浏览器 Cookie，登录后即可用 target=<会话 id> 指定沙箱；wb_use 只用于设默认值。",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "WorkBuddy cloud sandbox",
+    "description": "Runs DSH commands and files inside the official WorkBuddy cloud sandbox (E2B envd + ACP): wb_exec, wb_read/write/edit, wb_ls, wb_sync, wb_chat, plus /workbuddy. One-time setup pastes the browser cookie with wb_auth; after login, pass target=<conversation id> to any tool, or use wb_use to set a session default.",
+    "detail": "docs/DETAIL.md"
+  }
+}
