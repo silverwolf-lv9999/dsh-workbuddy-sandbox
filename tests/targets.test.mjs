@@ -12,7 +12,7 @@ test('parseTargets: no explicit target falls back to the caller', () => {
 })
 
 test('parseTargets: one target or a deduplicated list', () => {
-  assert.deepEqual(parseTargets({ target: ' 2132991951532892160 ' }), ['2132991951532892160'])
+  assert.deepEqual(parseTargets({ target: ' 2000000000000000001 ' }), ['2000000000000000001'])
   assert.deepEqual(parseTargets({ targets: ['a', 'b', 'a'] }), ['a', 'b'])
 })
 

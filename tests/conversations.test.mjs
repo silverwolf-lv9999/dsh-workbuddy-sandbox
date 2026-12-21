@@ -69,18 +69,18 @@ test('listConversations falls back to the API name field', { concurrency: false 
 test('conversation reads one summary and keeps the name field', { concurrency: false }, async () => {
   const console_ = makeConsole()
   const stub = stubFetch(console_, [json({ code: 0, msg: 'OK', data: {
-    id: '2129898583708147712', name: '(自定义) 共享网盘', isUserDefinedTitle: 1,
+    id: '2000000000000000002', name: '(自定义) 共享网盘', isUserDefinedTitle: 1,
     status: 'completed', sessionStatus: 'completed', conversationOrigin: 'agents',
     visibility: 'PRIVATE', createdAt: '2026-12-07T19:19:30+08:00', updatedAt: '2026-12-14T14:55:16+08:00',
   } })])
   try {
-    const meta = await console_.conversation('2129898583708147712')
+    const meta = await console_.conversation('2000000000000000002')
     assert.equal(meta.title, '(自定义) 共享网盘')
     assert.equal(meta.userDefined, true)
     assert.equal(meta.status, 'completed')
     assert.equal(meta.origin, 'agents')
     assert.equal(meta.visibility, 'PRIVATE')
-    assert.deepEqual(stub.calls, [{ url: 'https://fixture.workbuddy.invalid/console/as/conversations/2129898583708147712', method: 'GET' }])
+    assert.deepEqual(stub.calls, [{ url: 'https://fixture.workbuddy.invalid/console/as/conversations/2000000000000000002', method: 'GET' }])
   } finally {
     stub.restore()
   }
