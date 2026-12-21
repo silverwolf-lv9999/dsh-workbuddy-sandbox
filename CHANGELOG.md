@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2 — 2026-12-21
+
+- Added a sandbox capability prompt: public port URL template, `/workspace` volume persistence, idle recycling, keepalive, and syncing artifacts back.
+- Added `sandboxPrompt` config (default `true`) to control the prompt injection.
+
 ## 0.2.1 — 2026-12-21
 
 - Renamed the public package and repository to `dsh-workbuddy-sandbox` so the plugin purpose is clear.

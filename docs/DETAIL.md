@@ -84,6 +84,7 @@ Cookie 与沙箱 token 只进凭据记录，不进 `cordis.patch.yml`。
 | `maxOutputChars` | `24000` | 单次命令输出保留字符数 |
 | `maxFileBytes` | `4194304` | 单次 `/files` 传输上限 |
 | `requireBinding` | `false` | `true` = 旧行为：只有已绑定的会话才显示沙箱工具；`false` = 登录后即可见，用 `target` 指定沙箱 |
+| `sandboxPrompt` | `true` | 绑定会话后是否在系统提示里补充沙箱公网端口模板、生命周期和产物回本机等说明 |
 | `allowAnyLocalPath` | `false` | 允许 `wb_sync` 碰工作区之外的本机路径 |
 | `chatTimeoutMs` | `600000` | `wb_chat` 等云端这一轮的上限 |
 | `keepaliveSec` | `0` | >0 时开机即对所有已绑定沙箱按这个秒数敲活；0 = 关（只用 `wb_keepalive action=on`） |

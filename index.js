@@ -44,6 +44,7 @@ const DEFAULTS = {
   chatTimeoutMs: 600000,
   // 默认登录后即可见，调用时用 target 指定沙箱；设 true 则退回“先绑定才显示工具”的旧行为。
   requireBinding: false,
+  sandboxPrompt: true,
   allowAnyLocalPath: false,
   // >0 时对所有已绑定沙箱自动敲活（每 N 秒一次 envd ListDir）；0 = 关，交给 wb_keepalive on。
   keepaliveSec: 0,
@@ -191,6 +192,24 @@ export async function apply(ctx, config) {
         logger: ctx.logger,
       },
     )
+  }
+
+  /** @returns a WorkBuddy public port URL template, e.g. https://<port>-id.example.net. */
+  function publicPortTemplate(conversation, access) {
+    for (const raw of [access?.link, access?.dataEndpoint, access?.sandboxLink]) {
+      if (!raw) continue
+      try {
+        const url = new URL(String(raw))
+        const label = url.hostname.split('.')[0]
+        const prefix = `-${conversation}`
+        if (!label.endsWith(prefix)) continue
+        const domain = url.hostname.slice(label.length + 1)
+        if (domain) return `https://<port>-${conversation}.${domain}`
+      } catch {
+        // ignore malformed access records
+      }
+    }
+    return ''
   }
 
   /** @returns the conversation bound to this DSH session. */
@@ -1252,21 +1271,25 @@ tail -n 2 "$OPS/keepalive.log" 2>/dev/null || true`)
   }
   // 保活面板与心跳对已绑/未绑都可用：它只操作本插件已知的会话，不猜身份。
   disposers.push(ctx.tools.register(wbKeepalive))
-  disposers.push(ctx.systemPrompt.context({
-    name: 'workbuddy:cloud',
-    order: ctx.systemPrompt.getContextOrder('WORKING_DIRECTORY') + 5,
-    interpolate: false,
-    text: context => {
-      const agent = context.agent
-      const conversation = agent === undefined ? undefined : bindings.get(agent.session.id)
-      if (!conversation) return ''
-      const access = console_.session(conversation)
-      return '本会话绑定了 WorkBuddy 云端沙箱：会话 ' + conversation + '，沙箱 cwd ' + (access?.cwd ?? '/workspace')
-        + '。它不是本地工作区：云端文件与命令只能走 wb_exec / wb_read / wb_write / wb_edit / wb_ls / wb_sync / wb_chat，'
-        + '本地 read / write / bash 只作用于本机目录。每次调用可用 target=<会话 id> 临时指定另一台沙箱；不填就用这里的默认值。'
-        + '需要把产物带回本机时用 wb_sync direction=down。'
-    },
-  }))
+  if (settings.sandboxPrompt !== false) {
+    disposers.push(ctx.systemPrompt.context({
+      name: 'workbuddy:cloud',
+      order: ctx.systemPrompt.getContextOrder('WORKING_DIRECTORY') + 5,
+      interpolate: false,
+      text: context => {
+        const agent = context.agent
+        const conversation = agent === undefined ? undefined : bindings.get(agent.session.id)
+        if (!conversation) return ''
+        const access = console_.session(conversation)
+        const publicTemplate = publicPortTemplate(conversation, access)
+        return '本会话绑定了 WorkBuddy 云端沙箱：会话 ' + conversation + '，默认 cwd ' + (access?.cwd ?? '/workspace') + '。'
+          + '它不是本机工作区：云端文件/命令走 wb_exec / wb_ls / wb_read / wb_write / wb_edit / wb_sync / wb_chat；本地 read / write / bash 只作用于本机。'
+          + '每次调用可用 target=<会话 id> 指定另一台沙箱；不填就用这里的默认值。'
+          + (publicTemplate ? `公网端口入口模板：${publicTemplate}；具体端口取决于沙箱内服务监听。` : '')
+          + '沙箱容器可能被空闲回收，但 /workspace 数据卷通常保留；需要延长存活或查到期用 wb_keepalive，重要产物用 wb_sync direction=down 落本机。'
+      },
+    }))
+  }
   disposers.push(ctx.commands.register({
     name: 'workbuddy',
     description: '绑定 WorkBuddy 云端会话与沙箱：status / check / refresh / cookie / ua / ls / use / new / unbind / clear',
