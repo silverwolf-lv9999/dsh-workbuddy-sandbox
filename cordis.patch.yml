@@ -1,4 +1,4 @@
 - insert:
     - id: workbuddy-cloud
-      name: 'ds-harness-workbuddy'
+      name: 'dsh-workbuddy-sandbox'
       config: {}

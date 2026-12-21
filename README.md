@@ -1,4 +1,4 @@
-# ds-harness-workbuddy
+# dsh-workbuddy-sandbox
 
 Drive a WorkBuddy cloud sandbox (E2B envd + ACP) from DeepSeek Harness with a set of `wb_*` tools.
 
@@ -20,8 +20,8 @@ Drive a WorkBuddy cloud sandbox (E2B envd + ACP) from DeepSeek Harness with a se
 In the DSH Web UI, open **Plugins → Add plugin** and enter:
 
 ```text
-https://github.com/silverwolf-lv9999/ds-harness-workbuddy
-# or: github:silverwolf-lv9999/ds-harness-workbuddy
+https://github.com/silverwolf-lv9999/dsh-workbuddy-sandbox
+# or: github:silverwolf-lv9999/dsh-workbuddy-sandbox
 ```
 
 From a local checkout, enter its absolute directory path instead.
@@ -30,7 +30,7 @@ If you are driving DSH from an agent, use the `plugin_manager` tool with
 `action: install_bundle` and the same URL or directory as `target`.
 
 The package is not published to npm yet, so installing by the npm name
-`ds-harness-workbuddy` will not work until it is published.
+`dsh-workbuddy-sandbox` will not work until it is published.
 
 Then restart DSH, or wait for profile hot reload if your harness has it enabled.
 

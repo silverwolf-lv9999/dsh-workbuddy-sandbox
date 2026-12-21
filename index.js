@@ -34,7 +34,7 @@ export const name = 'workbuddy-cloud'
 export const inject = ['tools', 'commands', 'credentials', 'systemPrompt', 'workingDirectory']
 
 /** Credential record holding cookies, resolved access points, and per-session bindings. */
-const RECORD = 'ds-harness-workbuddy/session'
+const RECORD = 'dsh-workbuddy-sandbox/session'
 
 const DEFAULTS = {
   roots: ['/workspace'],

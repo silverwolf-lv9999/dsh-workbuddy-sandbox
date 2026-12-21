@@ -4,7 +4,7 @@ This plugin handles WorkBuddy account credentials and cloud sandbox execution.
 
 ## What is stored locally
 
-- Cookies and Bearer tokens are stored in DSH's local credential record named `ds-harness-workbuddy/session`.
+- Cookies and Bearer tokens are stored in DSH's local credential record named `dsh-workbuddy-sandbox/session`.
 - Resolved sandbox access points are cached in the same credential record.
 - Sandbox files and commands do not copy your local DSH workspace automatically.
 

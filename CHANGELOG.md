@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 — 2026-12-21
+
+- Renamed the public package and repository to `dsh-workbuddy-sandbox` so the plugin purpose is clear.
+- Updated the bundle row name and credential record name to match the public package.
+
 ## 0.2.0 — 2026-12-21
 
 - `target=<conversation id>` on every sandbox tool; omitted target falls back to the session default.

@@ -1,4 +1,4 @@
-# WorkBuddy 云端沙箱接入（ds-harness-workbuddy）
+# WorkBuddy 云端沙箱接入（dsh-workbuddy-sandbox）
 
 把 WorkBuddy 官方云端沙箱（E2B envd + ACP）接进 DeepSeek Harness：DSH 的模型可以直接在
 那条沙箱里跑命令、读写文件、来回同步产物，也可以把整段任务交给云端 agent。
@@ -34,7 +34,7 @@ DSH 的文件与进程都走两个可替换的服务缝：
 
 ## 装完就能用的东西
 
-绑定是**按 DSH 会话**记的，存在凭据记录里（`ds-harness-workbuddy/session`），重启还在；
+绑定是**按 DSH 会话**记的，存在凭据记录里（`dsh-workbuddy-sandbox/session`），重启还在；
 Cookie 与沙箱 token 只进凭据记录，不进 `cordis.patch.yml`。
 
 1. **登录**（二选一）
